@@ -6,7 +6,7 @@ MODEL = "qwen3:8b"
 
 def ask(messages, as_json=False):
     body = {"model": MODEL, "messages": messages, "stream": False, "think": False,
-            "options": {"num_ctx": 8192, "temperature": 0.7}}
+            "options": {"num_ctx": 8192, "temperature": 0.4}}
     if as_json:
         body["format"] = "json"
     req = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),

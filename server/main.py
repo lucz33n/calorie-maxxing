@@ -3,7 +3,7 @@ import json, os, re, socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from llm import ask, parse
-from prompts import system
+from prompts import context, system
 from storage import load, save
 
 PORT = 8000
@@ -45,7 +45,7 @@ class H(BaseHTTPRequestHandler):
             elif self.path == "/api/plan":
                 p = load()["profile"]
                 goal = int(re.sub(r"\D", "", str(p.get("goal") or "")) or 3000)
-                q = (system(p) + f" Make a 7-day meal prep plan with Breakfast, Lunch, Snack 1 and Snack 2 each day "
+                q = (context(p) + f" Make a 7-day meal prep plan with Breakfast, Lunch, Snack 1 and Snack 2 each day "
                      f"(no dinner; assume dinner at home is about 800 calories). The meals together should total about "
                      f"{goal - 800} calories and plenty of protein per day. Reuse meals across days so prep is easy. "
                      'Reply ONLY with JSON: {"days":[{"day":"Mon","meals":[{"type":"Breakfast","name":"...","cal":700,'
